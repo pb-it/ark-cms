@@ -162,7 +162,7 @@ class DataService {
         return Promise.resolve(res);
     }
 
-    async fetchData(typeString, id, where, sort, limit, filters, search, bIgnoreCache) {
+    async fetchData(typeString, id, where, sort, limit, filters, search, bIgnoreCache, options) {
         var res;
         var tmp;
         var typeUrl;
@@ -220,6 +220,11 @@ class DataService {
                 if (fetchConfig && fetchConfig['bConfirmation'] && !confirm('Continue fetching all \'' + typeString + '\'?'))
                     throw new Error('Aborted');
             }
+            var iBatchSize;
+            if (options && options.hasOwnProperty('iBatchSize'))
+                iBatchSize = options['iBatchSize'];
+            else if (bFullFetch && fetchConfig && fetchConfig.hasOwnProperty('iBatchSize'))
+                iBatchSize = fetchConfig['iBatchSize'];
 
             if (id && id.length > DataService.BLOCK_SIZE) {
                 typeUrl = [];
@@ -243,30 +248,35 @@ class DataService {
                 }
                 for (var part of ids)
                     typeUrl.push(DataService._getUrl(typeString, part, where, sort, limit));
-            } else if (bFullFetch && fetchConfig && fetchConfig['iBatchSize']) {
+            } else if (iBatchSize) {
                 typeUrl = [];
-                tmp = await this._apiClient.request("GET", this._apiClient.getDataPath() + DataService._getUrl(typeString, null, null, 'id:desc', 1));
+                tmp = await this._apiClient.request("GET", this._apiClient.getDataPath() + DataService._getUrl(typeString, null, where, 'id:desc', 1));
                 if (tmp) {
                     var o = JSON.parse(tmp);
                     if (o['data'] && o['data'].length == 1) {
                         const last = o['data'][0]['id'];
-                        var blockCount = Math.ceil(last / fetchConfig['iBatchSize']);
+                        var blockCount = Math.ceil(last / iBatchSize);
                         var start = 0;
                         var end;
                         var whereBlock;
                         for (var i = 0; i < blockCount; i++) {
                             if (i > 0)
-                                start = i * fetchConfig['iBatchSize'];
+                                start = i * iBatchSize;
                             else
                                 start = 0;
                             if (i == blockCount - 1)
                                 end = -1;
                             else
-                                end = start + fetchConfig['iBatchSize'];
-                            if (start != 0)
-                                whereBlock = 'id_gt=' + start;
+                                end = start + iBatchSize;
+                            if (where)
+                                whereBlock = where;
                             else
                                 whereBlock = '';
+                            if (start != 0) {
+                                if (whereBlock)
+                                    whereBlock += '&';
+                                whereBlock += 'id_gt=' + start;
+                            }
                             if (end != -1) {
                                 if (whereBlock)
                                     whereBlock += '&';
