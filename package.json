@@ -59,20 +59,20 @@
         "test:misc": "mocha --timeout 10000 tests/misc.test.js"
     },
     "dependencies": {
-        "body-parser": "^1.20.4",
+        "body-parser": "^1.20.5",
         "cors": "^2.8.6",
-        "express": "^4.22.1"
+        "express": "^4.22.2"
     },
     "devDependencies": {
-        "@babel/cli": "^7.28.6",
-        "@babel/core": "^7.29.0",
-        "@babel/plugin-transform-class-properties": "^7.28.6",
-        "@pb-it/ark-cms-selenium-test-helper": "0.1.31-beta",
+        "@babel/cli": "^7.29.7",
+        "@babel/core": "^7.29.7",
+        "@babel/plugin-transform-class-properties": "^7.29.7",
+        "@pb-it/ark-cms-selenium-test-helper": "0.1.32-beta",
         "babel-plugin-conditional-compile": "^0.0.5",
         "gulp": "^5.0.1",
         "gulp-mocha": "^10.0.1",
         "mocha": "^10.8.2",
-        "selenium-webdriver": "^4.41.0",
+        "selenium-webdriver": "^4.44.0",
         "typescript": "^5.9.3"
     }
 }

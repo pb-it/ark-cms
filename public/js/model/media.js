@@ -15,7 +15,7 @@ class Media {
                 const attr = model.getModelAttributesController().getAttribute(propName);
                 if (attr['dataType'] === 'url' || attr['dataType'] === 'file')
                     media.setFile(obj.getAttributeValue(propName));
-                else {
+                else if (data.hasOwnProperty(propName) && data[propName]) {
                     if (!data[propName].startsWith('/') && attr['cdn'])
                         media.setFile(CrudObject._buildUrl(attr['cdn'], data[propName]));
                     else

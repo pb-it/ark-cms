@@ -271,46 +271,49 @@ describe('Testsuit - DataService / Fetch', function () {
     itif(config['proxy'])('#test batch size', async function () {
         this.timeout(30000);
 
-        const app = helper.getApp();
-        await app.navigate('/');
-        await app.waitLoadingFinished(10);
-
-        await app.reload();
-        await app.waitLoadingFinished(10);
-        await ExtendedTestHelper.delay(1000);
-
         const proxy = helper.getProxy();
-        assert.notEqual(proxy, null);
-        const opt = {
-            'captureHeaders': true,
-            'captureContent': true,
-            'captureBinaryContent': true
-        };
-        await proxy.startHar(opt);
+        if (proxy) {
+            const app = helper.getApp();
+            await app.navigate('/');
+            await app.waitLoadingFinished(10);
 
-        await loadAll();
-        await ExtendedTestHelper.delay(1000);
+            await app.reload();
+            await app.waitLoadingFinished(10);
+            await ExtendedTestHelper.delay(1000);
 
-        const har = await proxy.endHar();
-        //console.log(har);
-        fs.writeFileSync(path.resolve(__dirname, `./tmp/har.json`), JSON.stringify(har, null, '\t'));
-        assert.equal(har['log']['pages'].length, 1);
-        //console.log(har['log']['entries'].length);
-        var iCount = 0;
-        const api = await app.getApiUrl();
-        console.log(api);
-        for (var ent of har['log']['entries']) {
-            //console.log(ent);
-            //console.log(ent['request']['url']);
-            /*if (ent['request']['url'].startsWith(api))
-                console.log(ent['request']['url']);*/
-            if (ent['request']['url'].startsWith(api + '/api/data/v1/dummy?'))
-                iCount++;
-        }
-        assert.equal(iCount, 6);
+            assert.notEqual(proxy, null);
+            const opt = {
+                'captureHeaders': true,
+                'captureContent': true,
+                'captureBinaryContent': true
+            };
+            await proxy.startHar(opt);
 
-        await app.navigate('/');
-        await app.waitLoadingFinished(10);
+            await loadAll();
+            await ExtendedTestHelper.delay(1000);
+
+            const har = await proxy.endHar();
+            //console.log(har);
+            fs.writeFileSync(path.resolve(__dirname, `./tmp/har.json`), JSON.stringify(har, null, '\t'));
+            assert.equal(har['log']['pages'].length, 1);
+            //console.log(har['log']['entries'].length);
+            var iCount = 0;
+            const api = await app.getApiUrl();
+            console.log(api);
+            for (var ent of har['log']['entries']) {
+                //console.log(ent);
+                //console.log(ent['request']['url']);
+                /*if (ent['request']['url'].startsWith(api))
+                    console.log(ent['request']['url']);*/
+                if (ent['request']['url'].startsWith(api + '/api/data/v1/dummy?'))
+                    iCount++;
+            }
+            assert.equal(iCount, 6);
+
+            await app.navigate('/');
+            await app.waitLoadingFinished(10);
+        } else
+            this.skip();
 
         return Promise.resolve();
     });

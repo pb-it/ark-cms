@@ -91,7 +91,11 @@ class SearchForm {
                 return Promise.resolve();
             }.bind(this), 1200);
         }.bind(this));
-
+        this._$searchField.off('change');
+        this._$searchField.on('change', async function (e) {
+            await this._applySearch(false);
+            return Promise.resolve();
+        }.bind(this));
         this._$searchForm.off('submit');
         this._$searchForm.on('submit', function (event) {
             event.preventDefault();

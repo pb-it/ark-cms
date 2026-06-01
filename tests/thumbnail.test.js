@@ -403,7 +403,7 @@ describe('Testsuit - Thumbnail', function () {
         var inputs = await entry.findElements(webdriver.By.xpath(`./div[@class="value"]/input`));
         assert.equal(inputs.length, 3);
         input = inputs[1];
-        const url = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Contact-new.svg/1024px-Contact-new.svg.png';
+        const url = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Contact-new.svg/500px-Contact-new.svg.png';
         await input.sendKeys(url);
         await ExtendedTestHelper.delay(100);
         button = await panel.getButton('Create');

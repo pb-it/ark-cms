@@ -255,6 +255,7 @@ describe('Testsuit - File', function () {
         await ExtendedTestHelper.delay(1000);
 
         const downloads = await helper.getBrowser().getDownloads();
+        assert.notEqual(downloads, undefined, 'Download failed');
         const playlist = downloads[0];
         assert.notEqual(playlist, undefined, 'Download failed');
         var i = 0;

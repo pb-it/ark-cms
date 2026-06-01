@@ -107,6 +107,7 @@ describe('Testsuit - Database', function () {
 
         await tools.downloadBackup();
         const downloads = await helper.getBrowser().getDownloads();
+        assert.notEqual(downloads, undefined, 'Download failed');
         const file = downloads[0];
         console.log(file);
         assert.notEqual(file, undefined, 'Download failed');

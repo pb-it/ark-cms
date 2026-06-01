@@ -319,7 +319,7 @@ class ContextMenuController {
                             if (!title)
                                 title = 'unknown';
                             playlistEntries.push({ 'title': title, 'file': file });
-                        } else
+                        } else if (!event.ctrlKey)
                             throw new Error('Missing file');
                     }
                     FileCreator.createPlaylist(playlistEntries);
