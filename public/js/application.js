@@ -1,5 +1,19 @@
 class Application {
 
+    static addRemovedJqueryFunctions() {
+        if (typeof jQuery.isFunction !== "function") {
+            jQuery.isFunction = function (func) {
+                return typeof func === "function";
+            }
+        }
+
+        if (typeof jQuery.trim !== "function") {
+            jQuery.trim = function (text) {
+                return text == null ? "" : (text + "").trim();
+            }
+        }
+    }
+
     controller;
 
     _name = 'ARK-CMS';
@@ -16,9 +30,13 @@ class Application {
         return this.controller;
     }
 
+
+
     async run() {
         var bLoaded = false;
         try {
+            Application.addRemovedJqueryFunctions();
+
             if (await this.controller.initController()) {
                 var bError = false;
                 var state;

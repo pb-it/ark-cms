@@ -65,11 +65,13 @@ class Thumbnail {
         if (config.height) {
             $video.height(config.height);
         }
-        var type = file.substr(file.lastIndexOf('.') + 1);
-        if (bLazy) {
-            $video.append("<source data-src='" + file + "' type='video/" + type + "'>");
-        } else {
-            $video.append("<source src='" + file + "' type='video/" + type + "'>");
+        if (file) {
+            var type = file.substr(file.lastIndexOf('.') + 1);
+            if (bLazy) {
+                $video.append("<source data-src='" + file + "' type='video/" + type + "'>");
+            } else {
+                $video.append("<source src='" + file + "' type='video/" + type + "'>");
+            }
         }
         return $video;
     }

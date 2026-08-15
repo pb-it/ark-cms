@@ -180,7 +180,8 @@ describe('Testsuit - File', function () {
         else
             input = null;
         assert.notEqual(input, null);
-        await input.sendKeys('https://www.w3schools.com/html/mov_bbb.mp4');
+        //await input.sendKeys('https://www.w3schools.com/html/mov_bbb.mp4'); // 403
+        await input.sendKeys('https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_1MB.mp4');
         await ExtendedTestHelper.delay(100);
         input = inputs[9];
         assert.notEqual(input, null);
@@ -266,7 +267,7 @@ describe('Testsuit - File', function () {
         assert.equal(fs.existsSync(playlist), true, 'Download failed');
 
         const api = await app.getApiUrl();
-        const file = api + '/cdn/mov_bbb.mp4';
+        const file = api + '/cdn/Big_Buck_Bunny_1080_10s_1MB.mp4';
 
         var text = fs.readFileSync(playlist, "utf-8").trim();
         const expected = `#EXTM3U

@@ -4,6 +4,9 @@ class BasicFormEntry extends FormEntry {
         const buildUrl = "/public/ext/";
         const p1 = loadStyle(buildUrl + "jquery-ui-timepicker-addon.css");
         const p2 = loadScript(buildUrl + "jquery-ui-timepicker-addon.js");
+        /*const buildUrl = "https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/";
+        const p1 = loadStyle(buildUrl + "jquery-ui-timepicker-addon.css");
+        const p2 = loadScript(buildUrl + "jquery-ui-timepicker-addon.min.js");*/
         return Promise.all([p1, p2]);
     }
 
@@ -400,7 +403,7 @@ class BasicFormEntry extends FormEntry {
                             if (input)
                                 input.focus(); //seems not to work for type checkbox and radio
                         } else
-                            this._$input.focus();
+                            this._$input.trigger('focus');
                         throw new Error("Field '" + this._attribute['name'] + "' is required");
                     }
                 }
