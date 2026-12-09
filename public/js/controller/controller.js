@@ -359,14 +359,12 @@ You can also try to reset your cache via the 'Cache-Panel'.`);
                                 e.preventDefault();
                                 e.stopPropagation();
 
-                                if (!this.getModalController().isModalOpen()) {
-                                    try {
-                                        var sc = this.getSelectionController();
-                                        if (sc)
-                                            await sc.selectAll();
-                                    } catch (error) {
-                                        this.showError(error);
-                                    }
+                                try {
+                                    var sc = this.getSelectionController();
+                                    if (sc)
+                                        await sc.selectAll();
+                                } catch (error) {
+                                    this.showError(error);
                                 }
                             }
                             break;

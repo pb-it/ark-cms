@@ -1,6 +1,6 @@
 {
     "name": "ark-cms",
-    "version": "0.7.13-beta",
+    "version": "0.7.14-beta",
     "description": "Client-side rendered CMS",
     "keywords": [
         "CMS",
@@ -59,20 +59,20 @@
         "test:misc": "mocha --timeout 10000 tests/misc.test.js"
     },
     "dependencies": {
-        "body-parser": "^1.20.6",
+        "body-parser": "^1.20.9",
         "cors": "^2.8.6",
-        "express": "^4.22.2"
+        "express": "^4.22.3"
     },
     "devDependencies": {
-        "@babel/cli": "^7.29.7",
-        "@babel/core": "^7.29.7",
-        "@babel/plugin-transform-class-properties": "^7.29.7",
+        "@babel/cli": "^7.29.17",
+        "@babel/core": "^7.29.17",
+        "@babel/plugin-transform-class-properties": "^7.29.17",
         "@pb-it/ark-cms-selenium-test-helper": "0.1.32-beta",
         "babel-plugin-conditional-compile": "^0.0.5",
         "gulp": "^5.0.1",
         "gulp-mocha": "^10.0.1",
         "mocha": "^10.8.2",
-        "selenium-webdriver": "^4.47.0",
+        "selenium-webdriver": "^4.54.0",
         "typescript": "^5.9.3"
     }
 }

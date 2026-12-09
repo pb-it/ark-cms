@@ -162,7 +162,7 @@ function getFileExtensionFromUrl(url) {
 
 function isImage(url) {
     var ext = getFileExtensionFromUrl(url).toLowerCase();
-    return (ext === "png" || ext === "jpg" || ext === "jpeg" ||
+    return (ext === "png" || ext === "jpg" || ext === "jpeg" || ext === "jfif" ||
         ext === "tiff" || ext === "tif" || ext === "ico" ||
         ext === "gif" || ext === "webp" || ext === "svg" || ext === "avif");
 }
